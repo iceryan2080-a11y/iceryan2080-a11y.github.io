@@ -1,0 +1,16 @@
+{
+  "files": {
+    "main.css": "/static/css/main.48463a67.css",
+    "main.js": "/static/js/main.3fbbc847.js",
+    "static/media/NEFILALOGO.png": "/static/media/NEFILALOGO.99dc807625448ed324b9.png",
+    "static/media/nefila-spider.webm": "/static/media/nefila-spider.0038e9c827f9bce1b301.webm",
+    "static/media/DEFENSE2.webp": "/static/media/DEFENSE2.ee2b82aa917ab9903f15.webp",
+    "static/media/analisis-de-seguridad-img.jpg": "/static/media/analisis-de-seguridad-img.937322519405cec6cf2a.jpg",
+    "static/media/nefilaimgestudent.jpg": "/static/media/nefilaimgestudent.dc19dd6ab1386e9e65c8.jpg",
+    "index.html": "/index.html"
+  },
+  "entrypoints": [
+    "static/css/main.48463a67.css",
+    "static/js/main.3fbbc847.js"
+  ]
+}

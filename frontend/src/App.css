@@ -233,7 +233,7 @@ footer .iconWrapper, .tagline, .linkItem { margin-top: 12px; }
   #empresa .wrap, #cotizacion .wrap { grid-template-columns: 1fr; }
   #cotizacion .cardsGrid { grid-area: auto; grid-template-columns: 1fr 1fr; }
 }
-@media (max-width: 940px) {
+@media (max-width: 1040px) {
   .desktop-nav { display: none; }
   .mobile-menu-btn { display: flex; }
   .mobileMenu { position: absolute; inset: 100% 0 auto; background: var(--canvas); border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; padding: 8px; max-height: 65dvh; overflow: auto; }
@@ -252,7 +252,7 @@ footer .iconWrapper, .tagline, .linkItem { margin-top: 12px; }
 }
 @media (max-width: 580px) {
   .valoresGrid, .servicesGrid, #resistir .servicesGrid, .metodologiaGrid,
-  #cotizacion .cardsGrid, .footerGrid { grid-template-columns: 1fr; }
+  .cardsGrid, #cotizacion .cardsGrid, .footerGrid { grid-template-columns: 1fr; }
   .actionsRow > *, .ctaSection button { width: 100%; }
   .windowBar { position: sticky; top: 0; background: var(--canvas); z-index: 1; }
   .welcome img { width: 200px; }

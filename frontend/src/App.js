@@ -1,5 +1,7 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import "./App.css";
+import { BrowserRouter, useLocation } from "react-router-dom";
+import Reportes from "./components/Reportes";
 import { ThemeProvider } from "./context/ThemeContext";
 import AccesoRapido from "./AccesoRapido";
 import Header from "./components/Header";
@@ -15,9 +17,18 @@ import Cotizacion from "./components/Cotizacion";
 import Contacto from "./components/Contacto";
 import Footer from "./components/Footer";
 
-function App() {
+function Site() {
+  const { pathname, hash } = useLocation();
+  const reportes = /^\/reportes\/?$/.test(pathname);
+
+  useEffect(() => {
+    const target = document.getElementById(hash.slice(1));
+    if (target) target.scrollIntoView({ behavior: "smooth" });
+    else window.scrollTo(0, 0);
+  }, [pathname, hash]);
+
   const [mostrarHero, setMostrarHero] = useState(() => (
-    window.sessionStorage.getItem("nefila_hero_seen") !== "1"
+    !reportes && !hash && window.sessionStorage.getItem("nefila_hero_seen") !== "1"
   ));
 
   const cerrarHero = (sectionId) => {
@@ -32,10 +43,10 @@ function App() {
   };
 
   return (
-    <ThemeProvider>
-      <div className="App">
-        {!mostrarHero && <VideoBackground />}
-        <Header />
+    <div className="App">
+      {(reportes || !mostrarHero) && <VideoBackground />}
+      <Header />
+      {reportes ? <Reportes /> : (
         <main id="inicio">
           <AccesoRapido />
           {mostrarHero && <Hero onClose={cerrarHero} />}
@@ -48,8 +59,18 @@ function App() {
           <Cotizacion />
           <Contacto />
         </main>
-        <Footer />
-      </div>
+      )}
+      <Footer />
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <ThemeProvider>
+      <BrowserRouter>
+        <Site />
+      </BrowserRouter>
     </ThemeProvider>
   );
 }

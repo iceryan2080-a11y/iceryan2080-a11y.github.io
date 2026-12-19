@@ -1,12 +1,16 @@
+import { useNavigate } from 'react-router-dom';
 import React from 'react';
 import { Shield, Mail, Phone, ArrowRight } from 'lucide-react';
 import logo from '../NEFILALOGO.png';
 
 const Footer = () => {
+  const navigate = useNavigate();
   const scrollToSection = (sectionId) => {
     const element = document.getElementById(sectionId);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      navigate('/#' + sectionId);
     }
   };
 
@@ -132,7 +136,7 @@ const Footer = () => {
               © {new Date().getFullYear()} Nefila Defense. Todos los derechos reservados.
             </p>
             <p className="copyrightSubtext">
-              Protegiendo infraestructuras digitales con excelencia
+              Creado por CEO de Nefila Defense Bryan Reyes
             </p>
           </div>
         </div>

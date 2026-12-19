@@ -1,3 +1,4 @@
+import { Link, useNavigate } from 'react-router-dom';
 import React, { useState } from 'react';
 import { Menu, Moon, Sun, X } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
@@ -7,12 +8,15 @@ const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const { theme, toggleTheme } = useTheme();
 
+  const navigate = useNavigate();
   const scrollToSection = (sectionId) => {
     const element = document.getElementById(sectionId);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
-      setMenuOpen(false);
+    } else {
+      navigate('/#' + sectionId);
     }
+    setMenuOpen(false);
   };
 
   return (
@@ -35,6 +39,7 @@ const Header = () => {
           <button onClick={() => scrollToSection('metodologia')} className="navLink">Metodología</button>
           <button onClick={() => scrollToSection('cotizacion')} className="navLink">Cotización</button>
           <button onClick={() => scrollToSection('contacto')} className="navLink">Contacto</button>
+          <Link className="navLink" to="/reportes" onClick={() => setMenuOpen(false)}>Reportes</Link>
         </nav>
 
         <div className="actions">
@@ -69,6 +74,7 @@ const Header = () => {
           <button onClick={() => scrollToSection('metodologia')} className="mobileNavLink">Metodología</button>
           <button onClick={() => scrollToSection('cotizacion')} className="mobileNavLink">Cotización</button>
           <button onClick={() => scrollToSection('contacto')} className="mobileNavLink">Contacto</button>
+          <Link className="mobileNavLink" to="/reportes" onClick={() => setMenuOpen(false)}>Reportes</Link>
         </div>
       )}
     </header>
