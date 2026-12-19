@@ -1,10 +1,12 @@
-import React, { useEffect } from "react";
+import React, { useState } from "react";
 import "./App.css";
-import { BrowserRouter } from "react-router-dom";
-import axios from "axios";
+import { ThemeProvider } from "./context/ThemeContext";
+import AccesoRapido from "./AccesoRapido";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
+import VideoBackground from "./components/VideoBackground";
 import QuienesSomos from "./components/QuienesSomos";
+import EscuelaVirtual from "./components/EscuelaVirtual";
 import ServiciosConocer from "./components/ServiciosConocer";
 import ServiciosFortalecer from "./components/ServiciosFortalecer";
 import ServiciosResistir from "./components/ServiciosResistir";
@@ -13,30 +15,32 @@ import Cotizacion from "./components/Cotizacion";
 import Contacto from "./components/Contacto";
 import Footer from "./components/Footer";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
-
 function App() {
-  // Test backend connection
-  useEffect(() => {
-    const testBackend = async () => {
-      try {
-        const response = await axios.get(`${API}/`);
-        console.log('Backend conectado:', response.data.message);
-      } catch (e) {
-        console.error('Error conectando con backend:', e);
-      }
-    };
-    testBackend();
-  }, []);
+  const [mostrarHero, setMostrarHero] = useState(() => (
+    window.sessionStorage.getItem("nefila_hero_seen") !== "1"
+  ));
+
+  const cerrarHero = (sectionId) => {
+    window.sessionStorage.setItem("nefila_hero_seen", "1");
+    setMostrarHero(false);
+
+    if (sectionId) {
+      window.requestAnimationFrame(() => {
+        document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
+      });
+    }
+  };
 
   return (
-    <BrowserRouter>
+    <ThemeProvider>
       <div className="App">
+        {!mostrarHero && <VideoBackground />}
         <Header />
-        <main>
-          <Hero />
+        <main id="inicio">
+          <AccesoRapido />
+          {mostrarHero && <Hero onClose={cerrarHero} />}
           <QuienesSomos />
+          <EscuelaVirtual />
           <ServiciosConocer />
           <ServiciosFortalecer />
           <ServiciosResistir />
@@ -46,7 +50,7 @@ function App() {
         </main>
         <Footer />
       </div>
-    </BrowserRouter>
+    </ThemeProvider>
   );
 }
 

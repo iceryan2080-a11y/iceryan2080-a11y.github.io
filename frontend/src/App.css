@@ -1,281 +1,339 @@
-@font-face {
-  font-family: 'KodeMono';
-  src: url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&display=swap');
-  font-display: swap;
+:root, [data-theme="light"] {
+  color-scheme: light;
+  --canvas: #fff;
+  --panel: #fff;
+  --soft: #f2f8f4;
+  --line: #c8d8cf;
+  --ink: #101d16;
+  --copy: #374e42;
+  --brand-primary: #006637;
+  --fill: #00733b;
+  --on-fill: #fff;
+  --hover: #00592d;
+  --weight: 800;
+  --display: 4rem;
+  --heading: 2.5rem;
+  --lead: 1.25rem;
+  --radius: 10px;
+  --gap: 16px;
+  --photo: grayscale(1) sepia(.6) hue-rotate(90deg);
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #000;
+  --panel: #0a100d;
+  --soft: #101e17;
+  --line: #314339;
+  --ink: #f5fff8;
+  --copy: #bdcec4;
+  --brand-primary: #4fffa1;
+  --fill: #43f894;
+  --on-fill: #03150b;
+  --hover: #89ffbd;
+  --weight: 400;
+  --display: 3.75rem;
+  --heading: 2.25rem;
+  --lead: 1.125rem;
+  --photo: grayscale(1) sepia(1) hue-rotate(90deg) saturate(3) brightness(.85);
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+html { scroll-padding-top: 76px; }
+body, dialog {
+  background: var(--canvas);
+  color: var(--copy);
+  font: 400 1rem/1.6 Inter, system-ui, sans-serif;
+  overflow-wrap: anywhere;
 }
-
-body {
-  font-family: 'Fira Code', 'KodeMono', monospace, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  background: #000000;
-  color: #FFFFFF;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+h1, h2, h3, h4, .cardTitle, .logoText, .noticeTitle, .successTitle {
+  color: var(--ink);
+  text-wrap: balance;
 }
-
-:root {
-  /* Backgrounds - Dark Theme Foundation */
-  --bg-primary: #000000;
-  --bg-secondary: #121212;
-  --bg-overlay: rgba(255, 255, 255, 0.1);
-  
-  /* Text - High Contrast for Dark Theme */
-  --text-primary: #FFFFFF;
-  --text-secondary: rgba(255, 255, 255, 0.85);
-  --text-muted: #4D4D4D;
-  
-  /* Borders - Subtle Dark Theme */
-  --border-subtle: rgba(255, 255, 255, 0.25);
-  --border-medium: rgba(255, 255, 255, 0.4);
-  
-  /* MAIN ACCENT COLORS - Brand Colors Only */
-  --brand-primary: #00FFD1;
-  --brand-hover: rgba(0, 255, 209, 0.1);
-  --brand-active: #6FD2C0;
-  --brand-red: #FF0040;
+h1, h2 {
+  font-weight: var(--weight);
+  letter-spacing: -.025em;
+  line-height: 1.12;
+  font-size: clamp(2rem, 3.5vw, var(--heading));
 }
-
-.App {
-  min-height: 100vh;
-  background: var(--bg-primary);
-}
-
-/* Primary Buttons - Sharp edges button */
-.btn-primary {
-  background: var(--brand-primary);
-  color: #000000;
-  border: none;
-  border-radius: 0px;
-  padding: 14px 24px;
-  font-size: 18px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.4s ease-in-out;
-  min-height: 56px;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  line-height: 1.2;
-  letter-spacing: 0;
-  font-family: 'Fira Code', monospace;
-}
-
-.btn-primary:hover {
-  background: var(--brand-hover);
+h1 { font-size: clamp(2.25rem, 5vw, var(--display)); line-height: 1.04; }
+h3, .cardTitle { font-size: 1.25rem; line-height: 1.35; font-weight: 600; }
+h4, .noticeTitle, .successTitle, .contactLabel { font-weight: 700; }
+.intro, .description { font-size: var(--lead); line-height: 1.55; margin-top: 16px; max-width: 66ch; }
+h1 span, h2 span, .cta, .contactLink, .cardIcon { color: var(--brand-primary); }
+.eyebrow, .number, .pasoNumber, .urgentBadge {
   color: var(--brand-primary);
-  box-shadow: 0 0 20px rgba(0, 255, 209, 0.3);
-  transform: scale(1.02);
+  font: 600 .875rem/1.45 ui-monospace, monospace;
+  letter-spacing: .12em;
+  text-transform: uppercase;
 }
-
-.btn-primary:active {
-  background: var(--brand-active);
-  transform: scale(0.98);
+.eyebrow { display: flex; align-items: center; gap: 12px; }
+.eyebrow::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: var(--brand-primary);
+  box-shadow: 4px 4px var(--line);
 }
+.eyebrow + :is(h1,h2) { margin-top: 14px; }
 
-/* Secondary Buttons - Sharp edges button with Transparent Background */
-.btn-secondary {
-  background: rgba(255, 255, 255, 0.1);
-  color: #FFFFFF;
-  border: 1px solid var(--border-subtle);
-  border-radius: 0px;
-  padding: 14px 24px;
-  font-size: 18px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.4s ease-in-out;
-  min-height: 56px;
-  text-decoration: none;
+/* Shared layout and controls */
+.wrap { width: min(1184px, 90%); margin-inline: auto; }
+.section, .ctaSection, .footerContent {
+  padding-block: clamp(36px, 5vw, 72px);
+  border-bottom: 1px solid var(--line);
+}
+#empresa, #metodologia, #contacto, .ctaSection { background: var(--soft); }
+.sectionHead { margin-bottom: 28px; }
+.actionsRow, .actions, .logo, .footerLogo, .cta, .contactItem, .windowBar,
+header .wrap, .desktop-nav, .ctaSection .wrap, .copyright {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.actionsRow { flex-wrap: wrap; margin-top: 24px; }
+button, a, input, textarea, select {
+  border-radius: var(--radius);
+  transition: background-color .16s, border-color .16s, color .16s, transform .16s;
+}
+input, textarea, select, input::placeholder, textarea::placeholder {
+  color: var(--copy);
+  background: var(--panel);
+  opacity: 1;
+}
+input, textarea, select { border: 1px solid var(--copy); padding: 10px 14px; }
+:focus-visible { outline: 2px solid var(--brand-primary); outline-offset: 3px; }
+button:active, a:active { transform: translateY(1px); }
+.btn-primary, .btn-secondary, .btn-red, .themeButton, .mobile-menu-btn, .closeButton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  line-height: 1.2;
-  letter-spacing: 0;
-  font-family: 'Fira Code', monospace;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 18px;
+  font: 600 1rem/1.5 Inter, system-ui, sans-serif;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--line);
 }
-
-.btn-secondary:hover {
-  background: #FFFFFF;
-  color: #000000;
-  transform: scale(1.02);
+.btn-primary, .btn-red { background: var(--fill); color: var(--on-fill); border-color: var(--fill); }
+:is(.btn-primary,.btn-red):hover { background: var(--hover); border-color: var(--hover); }
+:is(.btn-secondary,.themeButton,.mobile-menu-btn,.closeButton,button.tile):hover {
+  background: var(--soft);
+  border-color: var(--brand-primary);
 }
-
-.btn-secondary:active {
-  background: #F0F0F0;
-  transform: scale(0.98);
+.themeButton, .mobile-menu-btn, .closeButton { padding: 0; width: 44px; }
+header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--canvas);
+  border-bottom: 1px solid var(--line);
 }
+header .wrap, .windowBar, .ctaSection .wrap, .copyright { justify-content: space-between; }
+header .wrap { min-height: 72px; }
+.logoImg { width: 44px; border-radius: var(--radius); }
+.logoText { font-weight: 800; letter-spacing: .05em; }
+.desktop-nav, .navLink, .mobileNavLink { gap: 0; font-size: .875rem; font-weight: 600; }
+.navLink, .mobileNavLink { padding: 12px; }
+:is(.navLink,.mobileNavLink):hover { color: var(--brand-primary); background: var(--soft); }
+.mobile-menu-btn, .mobileMenu { display: none; }
 
-/* Red variant for emergency CTAs */
-.btn-red {
-  background: var(--brand-red);
-  color: #FFFFFF;
-  border: none;
-  border-radius: 0px;
-  padding: 14px 24px;
-  font-size: 18px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.4s ease-in-out;
-  min-height: 56px;
-  text-decoration: none;
-  display: inline-flex;
+/* Welcome window */
+html:has(dialog[open]) { overflow: hidden; }
+dialog::backdrop { background: var(--soft); }
+dialog {
+  margin: auto;
+  width: min(1024px, 92%);
+  max-height: 92dvh;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 6px var(--line);
+  padding: 0;
+}
+.windowBar { padding: 12px 20px; border-bottom: 1px solid var(--line); }
+.welcome, .opening, #empresa .wrap, #escuela-virtual .wrap, .contentWrapper, #cotizacion .wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   align-items: center;
-  justify-content: center;
-  gap: 12px;
-  line-height: 1.2;
-  font-family: 'Fira Code', monospace;
+  gap: clamp(24px, 4vw, 56px);
+}
+.welcome { padding: clamp(20px, 4vw, 48px); grid-template-columns: 1.2fr 1fr; }
+.welcome img, .opening img, #escuela-virtual img {
+  height: auto;
+  width: 100%;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+}
+.opening { margin-bottom: 32px; grid-template-columns: 1.2fr 1fr; }
+.opening img { aspect-ratio: 2; object-fit: cover; object-position: center 65%; filter: var(--photo); }
+
+/* Card grids */
+.tiles, .valoresGrid, .servicesGrid, .metodologiaGrid, .cardsGrid, .footerGrid {
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.tile, .infoSection, .formSection, .noticeMessage {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(18px, 2vw, 26px);
+}
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  text-align: left;
+  color: var(--copy);
+  transition: border-color .16s, background-color .16s, transform .16s;
+}
+.tile:hover { border-color: var(--brand-primary); }
+.tile svg { width: 26px; height: 26px; }
+.cta { margin-top: auto; padding-top: 12px; font-weight: 600; }
+.tile:hover .cta svg { transform: translateX(4px); }
+.cta svg { width: 18px; }
+.valoresGrid, .cardsGrid, #resistir .servicesGrid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+#empresa .sectionHead, #escuela-virtual .sectionHead, #cotizacion .sectionHead { margin: 0; }
+#escuela-virtual .wrap, #cotizacion .wrap { align-items: start; row-gap: 20px; }
+#escuela-virtual .tiles { grid-column: 2; grid-row: 1 / 3; grid-template-columns: 1fr; gap: 10px; }
+#escuela-virtual .btn-primary { justify-self: start; }
+#escuela-virtual img { height: clamp(150px, 22vw, 210px); object-fit: contain; margin-top: 20px; filter: var(--photo); }
+[data-theme="dark"] #escuela-virtual img { filter: invert(1) grayscale(1) sepia(1) hue-rotate(90deg) saturate(3); }
+#escuela-virtual .tile { display: grid; grid-template-columns: auto 1fr; gap: 4px 18px; padding: 16px; }
+.cardTop { grid-row: span 2; display: grid; justify-items: center; gap: 4px; }
+.services .sectionHead { max-width: 850px; }
+#servicios .tile:first-child { grid-column: span 2; background: var(--soft); }
+.urgentBadge { font-size: .75rem; margin-top: auto; }
+.metodologiaGrid { grid-template-columns: repeat(5, minmax(0,1fr)); }
+#metodologia .tile { position: relative; padding: 18px; }
+.checkIcon { position: absolute; right: 16px; top: 16px; }
+.pasoNumber::before { content: '0'; }
+
+/* Direct contact and footer */
+#cotizacion .cardsGrid { grid-column: 2; grid-row: 1 / 4; align-self: center; grid-template-columns: 1fr; }
+#cotizacion .actionsRow { margin: 0; }
+.iconTitle { margin-bottom: 14px; }
+.noticeMessage, .successMessage { display: flex; gap: 14px; }
+.noticeMessage { background: var(--soft); }
+svg { flex-shrink: 0; }
+.contentWrapper { align-items: stretch; gap: var(--gap); }
+.contactItem, .staticCard, .urgencyBox { margin-top: 18px; }
+.staticCard, .urgencyBox { padding-top: 16px; border-top: 1px solid var(--line); }
+.btn-red { margin-top: 14px; }
+.contactLink:hover, .link:hover { color: var(--brand-primary); text-decoration: underline; }
+.ctaSection .wrap { flex-wrap: wrap; gap: 24px; }
+.footerGrid { grid-template-columns: 1.2fr 1fr .7fr 1fr; gap: 28px; }
+footer { font-size: .875rem; }
+footer .link { text-align: left; }
+footer .iconWrapper, .tagline, .linkItem { margin-top: 12px; }
+.copyright { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+
+@media (max-width: 1080px) {
+  .metodologiaGrid, .footerGrid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #empresa .wrap, #cotizacion .wrap { grid-template-columns: 1fr; }
+  #cotizacion .cardsGrid { grid-area: auto; grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 940px) {
+  .desktop-nav { display: none; }
+  .mobile-menu-btn { display: flex; }
+  .mobileMenu { position: absolute; inset: 100% 0 auto; background: var(--canvas); border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; padding: 8px; max-height: 65dvh; overflow: auto; }
+  .servicesGrid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #servicios .tile:first-child { grid-column: auto; }
+  .welcome { grid-template-columns: 1fr; }
+  .welcome img { grid-row: 1; width: min(100%, 300px); }
+}
+@media (max-width: 760px) {
+  .opening, .contentWrapper, #escuela-virtual .wrap, .tiles { grid-template-columns: 1fr; }
+  #escuela-virtual .tiles { grid-area: auto; }
+  .opening img { max-height: 230px; }
+  .intro, .description { font-size: 1rem; }
+  .logoText { font-size: .875rem; }
+  .actions, .logo { gap: 6px; }
+}
+@media (max-width: 580px) {
+  .valoresGrid, .servicesGrid, #resistir .servicesGrid, .metodologiaGrid,
+  #cotizacion .cardsGrid, .footerGrid { grid-template-columns: 1fr; }
+  .actionsRow > *, .ctaSection button { width: 100%; }
+  .windowBar { position: sticky; top: 0; background: var(--canvas); z-index: 1; }
+  .welcome img { width: 200px; }
+  .logoText { max-width: 10ch; line-height: 1.2; }
+  .contactItem { gap: 8px; }
 }
 
-.btn-red:hover {
-  background: rgba(255, 0, 64, 0.1);
-  color: var(--brand-red);
-  box-shadow: 0 0 20px rgba(255, 0, 64, 0.3);
-  transform: scale(1.02);
-}
-
-/* Typography Scale - High Contrast Dark Theme */
-.display-huge {
-  font-size: 66px;
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.62px;
-  color: var(--text-primary);
-}
-
-.display-large {
-  font-size: 48px;
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  color: var(--text-primary);
-}
-
-.display-medium {
-  font-size: 32px;
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
-  color: var(--text-primary);
-}
-
-.heading-1 {
-  font-size: 28px;
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.005em;
-  color: var(--text-primary);
-}
-
-.heading-2 {
-  font-size: 24px;
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: -0.02em;
-  color: var(--text-primary);
-}
-
-.heading-3 {
-  font-size: 20px;
-  font-weight: 600;
-  line-height: 1.4;
-  letter-spacing: 0;
-  color: var(--text-primary);
-}
-
-.body-large {
-  font-size: 20px;
-  font-weight: 500;
-  line-height: 1.5;
-  letter-spacing: 0;
-  color: var(--text-primary);
-}
-
-.body-medium {
-  font-size: 18px;
-  font-weight: 400;
-  line-height: 1.5;
-  letter-spacing: 0;
-  color: var(--text-secondary);
-}
-
-.body-small {
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 1.4;
-  letter-spacing: 0;
-  color: var(--text-secondary);
-}
-
-.body-muted {
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 1.4;
-  letter-spacing: 0;
-  color: var(--text-muted);
-}
-
-/* Dark theme animations - smooth and subtle */
-.dark-transition {
-  transition: all 0.4s ease-in-out;
-}
-
-.dark-hover:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 32px rgba(0, 255, 209, 0.2);
-}
-
-/* Glow effects for interactive elements */
-.glow-green {
-  box-shadow: 0 0 10px rgba(0, 255, 209, 0.3);
-}
-
-.glow-green:hover {
-  box-shadow: 0 0 20px rgba(0, 255, 209, 0.5);
-}
-
-.glow-red {
-  box-shadow: 0 0 10px rgba(255, 0, 64, 0.3);
-}
-
-.glow-red:hover {
-  box-shadow: 0 0 20px rgba(255, 0, 64, 0.5);
-}
-
-/* Grid pattern overlay */
-.grid-pattern {
-  background-image: 
-    repeating-linear-gradient(0deg, transparent, transparent 1px, transparent 1px, transparent 7.6923%),
-    repeating-linear-gradient(-90deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.05) 1px, transparent 1px, transparent 7.6923%);
-  background-size: 100% 100%;
-}
-
-/* Responsive utilities */
-@media (max-width: 768px) {
-  .display-huge {
-    font-size: 42px;
-  }
-  
-  .display-large {
-    font-size: 36px;
-  }
-  
-  .display-medium {
-    font-size: 28px;
-  }
-  
-  .btn-primary,
-  .btn-secondary,
-  .btn-red {
-    font-size: 16px;
-    padding: 12px 20px;
+/* Keep the desktop grids in place. On phones, reveal each list on demand. */
+.gridToggle { display: none; }
+@media (max-width: 760px) {
+  .section, .footerContent { padding-block: 24px; }
+  .sectionHead { margin-bottom: 14px; }
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.5rem; line-height: 1.2; }
+  h3, .cardTitle { font-size: 1.125rem; }
+  .intro, .description { margin-top: 10px; line-height: 1.5; }
+  .eyebrow + :is(h1,h2) { margin-top: 8px; }
+  .opening { margin-bottom: 18px; }
+  .opening img, #escuela-virtual img, .iconTitle, .ctaSection,
+  .form .staticCard:first-child, footer .iconWrapper { display: none; }
+  #empresa .wrap, #escuela-virtual .wrap, #cotizacion .wrap, .contentWrapper,
+  .tiles, .valoresGrid, .servicesGrid, .cardsGrid, .metodologiaGrid { gap: 10px; }
+  .gridToggle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
     min-height: 48px;
+    text-align: left;
+    padding: 10px 14px;
+    color: var(--brand-primary);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    font-weight: 600;
   }
+  .gridToggle:hover, .gridToggle[aria-expanded="true"] { border-color: var(--brand-primary); }
+  .gridToggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .gridToggle[aria-expanded="false"] + div { display: none; }
+  .services .gridToggle[aria-expanded="true"],
+  #metodologia .gridToggle[aria-expanded="true"] { margin-bottom: 10px; }
+  .tile, .noticeMessage, .infoSection, .formSection { padding: 14px; }
+  .tile { gap: 6px; }
+  #acceso-rapido .tile, .services .tile, .valoresGrid .tile, .cardsGrid .tile {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 4px 12px;
+  }
+  .tile svg { width: 22px; height: 22px; }
+  .tile :is(.cardText,.serviceDesc,.valorDesc,.urgentBadge,.cta) { grid-column: 2; }
+  .tile .cardText, .tile .serviceDesc, .tile .valorDesc, .tile .pasoDesc {
+    font-size: .875rem;
+    line-height: 1.45;
+  }
+  .cta { padding: 0; font-size: .875rem; gap: 6px; }
+  .cta svg { width: 16px; }
+  #escuela-virtual .btn-primary { width: 100%; }
+  .contactItem, .staticCard, .urgencyBox, .actionsRow { margin-top: 12px; }
+  .footerGrid { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .brandSection, .footerGrid .linkSection:last-child { grid-column: 1 / -1; }
+  .copyright { margin-top: 16px; padding-top: 12px; gap: 4px; }
+}
+
+/* The modal lives in the browser's top layer. Both hosts keep the video
+   behind their content, with just one player mounted at a time. */
+.App { isolation: isolate; }
+.videoBackground {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  pointer-events: none;
+  z-index: -1;
+  opacity: .16;
+}
+[data-theme="dark"] :is(#empresa, #metodologia, #contacto, .ctaSection) {
+  background: none;
+}
+[data-theme="dark"] dialog::backdrop { background: var(--canvas); }
+@media (orientation: portrait) {
+  .videoBackground { opacity: .13; object-position: 48% center; }
 }

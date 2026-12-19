@@ -1,125 +1,67 @@
+import ResponsiveGrid from './ResponsiveGrid';
 import React from 'react';
 import { Target, Layers, Lightbulb, TrendingUp } from 'lucide-react';
 
 const QuienesSomos = () => {
   const valores = [
     {
-      icon: <Target size={32} color="#00FFD1" />,
+      icon: <Target size={32} color="var(--brand-primary)" />,
       titulo: 'Enfoque Práctico',
       descripcion: 'Soluciones reales para amenazas reales'
     },
     {
-      icon: <Layers size={32} color="#00FFD1" />,
+      icon: <Layers size={32} color="var(--brand-primary)" />,
       titulo: 'Metodologías por Capas',
       descripcion: 'Análisis profundo en cada nivel de seguridad'
     },
     {
-      icon: <Lightbulb size={32} color="#00FFD1" />,
+      icon: <Lightbulb size={32} color="var(--brand-primary)" />,
       titulo: 'Experiencia Real',
       descripcion: 'Proyectos ejecutados en entornos críticos'
     },
     {
-      icon: <TrendingUp size={32} color="#00FFD1" />,
+      icon: <TrendingUp size={32} color="var(--brand-primary)" />,
       titulo: 'Visión Empresarial',
-      descripcion: 'Seguridad alineada con objetivos de negocio'
+      descripcion: 'Seguridad alíneada con objetivos de negocio'
     },
   ];
 
   return (
-    <section style={styles.section}>
-      <div style={styles.container}>
-        <div style={styles.header}>
-          <h2 className="display-large" style={styles.title}>
+    <section id="empresa" className="section">
+      <div className="wrap">
+        <div className="sectionHead">
+          <h2 className="title">
             ¿Quiénes Somos?
           </h2>
-          <div style={styles.divider}></div>
+          <p className="description">
+            Nefila Defense es una empresa especializada en ciberseguridad que combina
+            técnicas ofensivas y defensivas para identificar, mitigar y responder a amenazas digitales.
+          </p>
+
+          <p className="description">
+            Nuestro enfoque se basa en el análisis profundo, el pensamiento crítico y la aplicación
+            de tecnologías modernas para anticiparnos a los ataques antes de que ocurran.
+          </p>
+
         </div>
-
-        <p className="body-large" style={styles.description}>
-          Nefila Defense es una empresa especializada en ciberseguridad que combina 
-          técnicas ofensivas y defensivas para identificar, mitigar y responder a amenazas digitales.
-        </p>
-        
-        <p className="body-large" style={styles.description}>
-          Nuestro enfoque se basa en el análisis profundo, el pensamiento crítico y la aplicación 
-          de tecnologías modernas para anticiparnos a los ataques antes de que ocurran.
-        </p>
-
-        <div style={styles.valoresGrid}>
+        <ResponsiveGrid className="valoresGrid" label="Nuestros valores">
           {valores.map((valor, index) => (
-            <div key={index} style={styles.valorCard} className="dark-hover dark-transition">
-              <div style={styles.iconBox}>
+            <div key={index} className="tile">
+              <div className="iconBox">
                 {valor.icon}
               </div>
-              <h3 className="heading-3" style={styles.valorTitulo}>
+              <h3 className="valorTitulo">
                 {valor.titulo}
               </h3>
-              <p className="body-small" style={styles.valorDesc}>
+              <p className="valorDesc">
                 {valor.descripcion}
               </p>
             </div>
           ))}
-        </div>
+        </ResponsiveGrid>
       </div>
     </section>
   );
-};
-
-const styles = {
-  section: {
-    padding: '100px 7.6923%',
-    background: '#000000',
-    position: 'relative',
-  },
-  container: {
-    maxWidth: '1400px',
-    margin: '0 auto',
-  },
-  header: {
-    textAlign: 'center',
-    marginBottom: '60px',
-  },
-  title: {
-    marginBottom: '20px',
-  },
-  divider: {
-    width: '100px',
-    height: '3px',
-    background: '#00FFD1',
-    margin: '0 auto',
-  },
-  description: {
-    textAlign: 'center',
-    maxWidth: '900px',
-    margin: '0 auto 40px',
-    lineHeight: '1.8',
-  },
-  valoresGrid: {
-    display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))',
-    gap: '40px',
-    marginTop: '80px',
-  },
-  valorCard: {
-    padding: '40px 30px',
-    background: '#121212',
-    border: '1px solid rgba(255, 255, 255, 0.25)',
-    borderRadius: '0px',
-    textAlign: 'center',
-    cursor: 'pointer',
-  },
-  iconBox: {
-    marginBottom: '24px',
-    display: 'flex',
-    justifyContent: 'center',
-  },
-  valorTitulo: {
-    marginBottom: '12px',
-    color: '#FFFFFF',
-  },
-  valorDesc: {
-    color: 'rgba(255, 255, 255, 0.85)',
-  },
 };
 
 export default QuienesSomos;
